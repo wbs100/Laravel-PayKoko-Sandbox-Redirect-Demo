@@ -16,6 +16,8 @@ class PayKokoController extends Controller
         $pluginName = 'customapi';
         $pluginVersion = 1;
         $redirect_url = 'https://dragonsof.com/';
+        $cancel_url = 'https://dragonsof.com/cancel';
+        $response_url = route('payment.response');
         $apiKey = '83fA5n1xUaj8OKnX23YY5vlni5q39gBi';
 
         // Customer info
@@ -49,8 +51,8 @@ EOD;
 
         // Data string for signing
         $dataString = $merchant . $amount . $currency . $pluginName . $pluginVersion .
-                      $redirect_url . $redirect_url . $order_id . $reference .
-                      $firstName . $lastName . $email . $productName . $apiKey . $redirect_url;
+                      $redirect_url . $cancel_url . $order_id . $reference .
+                      $firstName . $lastName . $email . $productName . $apiKey . $response_url;
 
         // Generate signature
         $pkeyid = openssl_get_privatekey($private_key);
@@ -66,13 +68,13 @@ EOD;
             '_mId' => $merchant,
             'api_key' => $apiKey,
             '_returnUrl' => $redirect_url,
-            '_responseUrl' => $redirect_url,
+            '_responseUrl' => $response_url,
             '_currency' => $currency,
             '_amount' => $amount,
             '_reference' => $reference,
             '_pluginName' => $pluginName,
             '_pluginVersion' => $pluginVersion,
-            '_cancelUrl' => $redirect_url,
+            '_cancelUrl' => $cancel_url,
             '_orderId' => $order_id,
             '_firstName' => $firstName,
             '_lastName' => $lastName,
